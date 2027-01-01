@@ -1,11 +1,137 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>一起看球去</title>
-<style>body{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#faf7f0;color:#241243}header{padding:20px}h1{color:#3b1d6e;margin:0}.sub{color:#666;font-size:14px}.card{margin:16px;background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.08)}.dark{background:#1a0f2e;color:#fff}.gold{color:#d4af37;font-weight:800}button{background:#d4af37;border:0;border-radius:10px;padding:12px 16px;font-weight:800;margin:6px}nav{display:flex;justify-content:space-around;padding:14px;background:#fff;position:sticky;bottom:0}</style></head>
-<body><header><h1>一起看球去</h1><div class="sub">Violet 陪你看，賽前三分鐘講清楚</div></header>
-<section class="card dark"><div class="gold">今晚必看</div><h2>賽前三分鐘</h2><p>傷兵、對位、關鍵球員，一次講清楚。</p><button>猜主隊贏</button><button>猜客隊贏</button></section>
-<section class="card"><h2>女武神影片</h2><p>官方影片嵌入位置，最新或流量最高，最多 3–4 個連結。</p><p class="gold">看更多 ›</p></section>
-<section class="card"><h2>啦啦隊人氣</h2><p>官方 IG 最新或流量最高代表作。</p></section>
-<section class="card"><h2>排行榜</h2><p>木蘭、企甲、TPBL、P. LEAGUE+ 即時更新。</p></section>
-<nav><span class="gold">首頁</span><span>排行榜</span><span>陪你看球</span><span>啦啦隊</span><span>我的</span></nav>
-</body></html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一起看球去｜測試版</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#f7f5f0;color:#1c1a17;line-height:1.55}
+  .wrap{max-width:720px;margin:0 auto;padding:16px 14px 40px}
+  header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #1c1a17;padding-bottom:10px}
+  header h1{font-size:26px;letter-spacing:1px}
+  .badge{background:#b8860b;color:#fff;font-size:12px;padding:2px 8px;border-radius:3px;vertical-align:middle}
+  .updated{font-size:12px;color:#777}
+  .dateline{margin:12px 0 4px;font-size:14px;color:#555}
+  /* 深卡：今晚必看（唯一深色、金色點綴） */
+  .hero{background:#17141f;color:#f5f1e8;border-radius:14px;padding:22px 20px;margin:14px 0}
+  .hero .kicker{color:#d4af37;font-size:13px;letter-spacing:3px}
+  .hero h2{font-size:28px;margin:8px 0 4px;line-height:1.3}
+  .hero .meta{color:#cfc9bb;font-size:14px}
+  .hero .note{margin-top:10px;font-size:15px}
+  .hero .score{font-size:22px;color:#d4af37;margin-top:8px}
+  .hero a{color:#d4af37}
+  /* 猜輸贏（金色點綴、示意） */
+  .vote{background:#fff;border:1px solid #e3ded2;border-radius:12px;padding:16px;margin:14px 0}
+  .vote h3{font-size:16px}
+  .vote h3 span{color:#b8860b}
+  .vote .opts{display:flex;gap:10px;margin-top:10px}
+  .vote button{flex:1;padding:12px;border:1px solid #d8d2c2;background:#fbf9f4;border-radius:8px;font-size:15px;cursor:pointer}
+  .vote button.picked{border-color:#b8860b;background:#fdf6e0;font-weight:700}
+  .demo{font-size:12px;color:#999;margin-top:8px}
+  /* 淺底時間軸 */
+  .timeline h3,.block h3{font-size:18px;border-left:4px solid #1c1a17;padding-left:8px;margin:22px 0 10px}
+  .card{background:#fff;border:1px solid #e3ded2;border-radius:12px;padding:14px 16px;margin:10px 0}
+  .card .top{display:flex;justify-content:space-between;font-size:13px;color:#777}
+  .card .league{font-weight:700;color:#444}
+  .card h4{font-size:19px;margin:4px 0}
+  .card .note{font-size:14px;color:#555}
+  .card a{color:#8a6d1a;font-size:14px}
+  .parallel{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:560px){.parallel{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e3ded2;border-radius:12px;overflow:hidden}
+  td{padding:9px 14px;border-bottom:1px solid #eee7d8;font-size:15px}
+  tr:first-child td{font-weight:700}
+  tr:first-child td:last-child{color:#b8860b} /* 排行榜第一名金色 */
+  .pr{border:1px dashed #c9c2ae;color:#999;text-align:center;padding:18px;border-radius:12px;margin:18px 0;font-size:13px}
+  footer{font-size:12px;color:#999;margin-top:28px;border-top:1px solid #e3ded2;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><h1>一起看球去 <span class="badge">測試版</span></h1><div class="updated" id="updated"></div></header>
+  <div class="dateline" id="dateline"></div>
+
+  <section class="hero" id="hero"></section>
+
+  <section class="vote" id="vote"></section>
+
+  <section class="block"><h3>賽前三分鐘</h3><div id="preview"></div></section>
+  <section class="block"><h3>女武神官方影片</h3><div class="card"><p class="note">2026/27 木蘭第8輪 女武神 vs 陽信北競（官方重播嵌入）</p><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/ogEeRV4CkEg" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div><p><a href="https://www.youtube.com/watch?v=ogEeRV4CkEg">CTFA TV 官方影片 →</a></p></div></section>
+  <section class="timeline"><h3>今日時間軸</h3><div id="timeline"></div></section>
+
+  <div class="pr">PR 廣告位（測試版佔位，不掛真廣告）</div>
+
+  <section class="block" id="standings"></section>
+  <section class="block" id="cheer"></section>
+
+  <footer>一起看球去測試版・賽程來源：足協／TPBL／P. LEAGUE+ 官方（已核 2026-12-31，改期以聯盟官網為準）<br>
+  正式內容見 <a href="https://gogoal.com.tw/">勁球網 GoGoal</a>。投票為示意互動，測試版不儲存資料。</footer>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.SITE_DATA;
+  document.getElementById('updated').textContent = '最後更新：' + D.updatedAt;
+  document.getElementById('dateline').textContent = D.dateLabel + '・深卡依開賽自動輪替（Le 選 B）';
+
+  function nowHM(){
+    var q = new URLSearchParams(location.search).get('slot');
+    if(q) return q; // 預覽手動切換 ?slot=14:30 / 15:30 / 17:00
+    var n = new Date();
+    return String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+  }
+  function heroMatch(){
+    var t = nowHM();
+    for(var i=0;i<D.rotation.length;i++){
+      var r = D.rotation[i];
+      if(t >= r.from && t < r.to) return D.matches.filter(function(m){return m.id===r.matchId})[0];
+    }
+    return D.matches[0];
+  }
+  var hero = heroMatch();
+  document.getElementById('hero').innerHTML =
+    '<div class="kicker">今晚必看</div><h2>' + hero.away + ' @ ' + hero.home + '</h2>' +
+    '<div class="meta">' + hero.league + '・' + hero.time + '・' + hero.venue + '・' + hero.status + '</div>' +
+    (hero.score ? '<div class="score">' + hero.score + '</div>' : '') +
+    '<p class="note">' + hero.note + '</p>' +
+    '<p style="margin-top:10px"><a href="' + hero.live + '">官方直播 →</a>　<a href="' + hero.link + '">勁球網專區 →</a></p>';
+
+  // 猜輸贏：示意互動，不儲存、不顯示假總數
+  var vote = document.getElementById('vote');
+  vote.innerHTML = '<h3><span>猜輸贏</span>・' + hero.away + ' vs ' + hero.home + '</h3>' +
+    '<div class="opts"><button data-t="' + hero.away + '">' + hero.away + '</button>' +
+    '<button data-t="' + hero.home + '">' + hero.home + '</button></div>' +
+    '<div class="demo">示意數據・測試版投票不儲存，正式版接後端後開放統計。</div>';
+  vote.addEventListener('click', function(e){
+    if(e.target.tagName !== 'BUTTON') return;
+    vote.querySelectorAll('button').forEach(function(b){b.classList.remove('picked')});
+    e.target.classList.add('picked');
+  });
+
+  // 時間軸：深卡場次以外依開賽排；17:00 兩場並列
+  var rest = D.matches.filter(function(m){return m.id !== hero.id});
+  var html = '', i = 0;
+  while(i < rest.length){
+    if(i+1 < rest.length && rest[i].time === rest[i+1].time){
+      html += '<div class="parallel">' + card(rest[i]) + card(rest[i+1]) + '</div>'; i += 2;
+    } else { html += card(rest[i]); i++; }
+  }
+  document.getElementById('timeline').innerHTML = html;
+  function card(m){
+    return '<article class="card"><div class="top"><span class="league">' + m.league + '</span><span>' + m.time + '・' + m.venue + '</span></div>' +
+      '<h4>' + m.away + ' @ ' + m.home + '</h4><p class="note">' + m.note + '</p>' +
+      (m.score ? '<p><strong>' + m.score + '</strong>（' + m.status + '）</p>' : '') +
+      '<a href="' + m.live + '">官方直播 →</a>　<a href="' + m.link + '">勁球網看更多 →</a></article>';
+  }
+
+  var s = D.standings[0];
+  document.getElementById('standings').innerHTML = '<h3>' + s.league + '</h3><table>' +
+    s.rows.map(function(r){return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'}).join('') + '</table>';
+  document.getElementById('preview').innerHTML = D.preview.map(function(t){return '<div class="card"><p class="note">'+t+'</p></div>'}).join('');
+  document.getElementById('cheer').innerHTML = '<h3>' + D.cheerNote + '</h3><table>' +
+    D.cheerTop.map(function(r,idx){return '<tr><td>' + (idx+1) + '. <a href="'+r[2]+'">' + r[0] + '</a></td><td>' + r[1] + '</td></tr>'}).join('') + '</table>';
+})();
+</script>
+</body>
+</html>
