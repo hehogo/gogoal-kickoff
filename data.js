@@ -2,7 +2,7 @@
 // 1/2 賽程已核 2026-12-31；木蘭補賽 CTFA 12/22 公告；積分即時站與 12/26 報導交叉，發布前再對 CTFA 官方積分。
 // 官方直播按鈕先指向各聯盟官方頻道，單場連結賽前核對後替換；電視台分場不寫死。
 window.SITE_DATA = {
-  updatedAt: "2027-01-01 填滿版",
+  updatedAt: "2027-01-01 籃球頂上版",
   dateLabel: "1/2（六）多場壓力測試",
   matches: [
     { id:"tpbl-kings-aquas", league:"TPBL", time:"14:30", away:"新北國王", home:"高雄全家海神", venue:"高雄巨蛋",
@@ -19,13 +19,12 @@ window.SITE_DATA = {
       score:"", status:"未開打", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/@pleagueofficial" }
   ],
   preview: [
-    "14:30 TPBL 龍頭戰先開打，15:15 深卡切木蘭補賽，足球不被籃球擠掉（B 版輪替）。",
+    "這禮拜到下禮拜足球休息，籃球頂上首屏：TPBL 龍頭戰佔深卡，木蘭補賽保留在時間軸。",
     "木蘭主軸：藍鯨贏球就暫登榜首；和局版藍鯨17分獨居第2、熊讚6分仍第6。",
     "17:00 兩場同時開打並列時間軸，深卡判準待 Le 定案寫入規則（Noa 建議勇士@方舟，初版暫放夢想家@特攻）。"
   ],
   rotation: [
-    { from:"00:00", to:"15:15", matchId:"tpbl-kings-aquas" },
-    { from:"15:15", to:"17:00", matchId:"mulan-bears-whales" },
+    { from:"00:00", to:"17:00", matchId:"tpbl-kings-aquas" },
     { from:"17:00", to:"23:59", matchId:"tpbl-dreamers-ctbc" }
   ],
   standings: [
