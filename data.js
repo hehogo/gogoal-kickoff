@@ -21,11 +21,11 @@ window.SITE_DATA = {
   preview: [
     "這禮拜到下禮拜足球休息，籃球頂上首屏：TPBL 龍頭戰佔深卡，木蘭補賽保留在時間軸。",
     "木蘭主軸：藍鯨贏球就暫登榜首；和局版藍鯨17分獨居第2、熊讚6分仍第6。",
-    "17:00 兩場同時開打並列時間軸，深卡判準待 Le 定案寫入規則（Noa 建議勇士@方舟，初版暫放夢想家@特攻）。"
+    "17:00 深卡勇士@方舟（Le 定案，勇士7-0拚八連勝），夢想家@特攻時間軸第一位。"
   ],
   rotation: [
     { from:"00:00", to:"17:00", matchId:"tpbl-kings-aquas" },
-    { from:"17:00", to:"23:59", matchId:"tpbl-dreamers-ctbc" }
+    { from:"17:00", to:"23:59", matchId:"plg-braves-ark" }
   ],
   standings: [
     { league:"木蘭聯賽積分（12/26 後，發布前再對 CTFA 官方）", rows:[
