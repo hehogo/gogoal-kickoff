@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>一起看球去｜測試版</title>
+<title>開球啦！ KICK OFF｜台灣球賽・賽前三分鐘・一起來看球</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#0d0b14;color:#f5f1e8;line-height:1.55}
@@ -49,23 +49,23 @@
 </head>
 <body>
 <div class="wrap">
-  <header><h1>一起看球去 <span class="badge">測試版</span></h1><div class="updated" id="updated"></div></header>
+  <header><div><h1>開球啦！ <span style="color:#d4af37">KICK OFF</span> <span class="badge">測試版</span></h1><div style="color:#cfc9bb;font-size:13px;margin-top:4px">台灣球賽・賽前三分鐘・一起來看球</div></div><div class="updated" id="updated"></div></header>
   <div class="dateline" id="dateline"></div>
 
   <section class="hero" id="hero" data-tab="home"></section>
 
   <section class="vote" id="vote" data-tab="host"></section>
 
-  <section class="block"><h3>賽前三分鐘</h3><div id="preview"></div></section>
-  <section class="block"><h3>女武神官方影片</h3><div class="card"><p class="note">2026/27 木蘭第8輪 女武神 vs 陽信北競（官方重播嵌入）</p><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/ogEeRV4CkEg" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div><p><a href="https://www.youtube.com/watch?v=ogEeRV4CkEg">CTFA TV 官方影片 →</a></p></div></section>
-  <section class="timeline"><h3>今日時間軸</h3><div id="timeline"></div></section>
+  <section class="block" data-tab="home"><h3>賽前三分鐘</h3><div id="preview"></div></section>
+  <section class="block" data-tab="home"><h3>女武神官方影片</h3><div class="card"><p class="note">2026/27 木蘭第8輪 女武神 vs 陽信北競（官方重播嵌入）</p><div style="position:relative;padding-top:56.25%"><iframe src="https://www.youtube.com/embed/ogEeRV4CkEg" style="position:absolute;inset:0;width:100%;height:100%;border:0" allowfullscreen loading="lazy"></iframe></div><p><a href="https://www.youtube.com/watch?v=ogEeRV4CkEg">CTFA TV 官方影片 →</a></p></div></section>
+  <section class="timeline" data-tab="home"><h3>今日時間軸</h3><div id="timeline"></div></section>
 
   <div class="pr">PR 廣告位（測試版佔位，不掛真廣告）</div>
 
   <section class="block" id="standings" data-tab="rank"></section>
   <section class="block" id="cheer" data-tab="cheer"></section>
 
-  <footer>一起看球去測試版・賽程來源：足協／TPBL／P. LEAGUE+ 官方（已核 2026-12-31，改期以聯盟官網為準）<br>
+  <footer>開球啦！ KICK OFF 測試版・賽程來源：足協／TPBL／P. LEAGUE+ 官方（已核 2026-12-31，改期以聯盟官網為準）<br>
   正式內容見 <a href="https://gogoal.com.tw/">勁球網 GoGoal</a>。投票為示意互動，測試版不儲存資料。</footer>
 </div>
 <script src="data.js"></script>
@@ -135,13 +135,13 @@
     D.cheerTop.map(function(r,idx){return '<tr><td>' + (idx+1) + '. <a href="'+r[2]+'">' + r[0] + '</a></td><td>' + r[1] + '</td></tr>'}).join('') + '</table>';
 })();
 </script>
-<nav id="tabbar" style="position:fixed;left:0;right:0;bottom:0;background:#17141f;border-top:1px solid #d4af37;display:flex;justify-content:space-around;padding:12px 0;font-size:14px;z-index:9">
-<button data-go="home" style="background:none;border:0;color:#d4af37;font-weight:700;font-size:14px">首頁</button>
-<button data-go="rank" style="background:none;border:0;color:#f5f1e8;font-size:14px">排行榜</button>
-<button data-go="host" style="background:none;border:0;color:#f5f1e8;font-size:14px">陪你看球</button>
-<button data-go="cheer" style="background:none;border:0;color:#f5f1e8;font-size:14px">啦啦隊</button>
-<button data-go="mine" style="background:none;border:0;color:#f5f1e8;font-size:14px">我的</button></nav>
-<section class="block" id="mine" style="display:none"><h3>我的</h3><div class="card"><p class="note">我的投票與收藏（測試版示意，不儲存資料）</p></div></section>
+<nav id="tabbar" style="position:fixed;left:0;right:0;bottom:0;background:#17141f;border-top:1px solid #d4af37;display:flex;justify-content:space-around;padding:6px 0;font-size:15px;z-index:99">
+<button data-go="home" style="background:none;border:0;color:#d4af37;font-weight:700;font-size:15px;padding:12px 8px;cursor:pointer">首頁</button>
+<button data-go="rank" style="background:none;border:0;color:#f5f1e8;font-size:15px;padding:12px 8px;cursor:pointer">排行榜</button>
+<button data-go="host" style="background:none;border:0;color:#f5f1e8;font-size:15px;padding:12px 8px;cursor:pointer">陪你看球</button>
+<button data-go="cheer" style="background:none;border:0;color:#f5f1e8;font-size:15px;padding:12px 8px;cursor:pointer">啦啦隊</button>
+<button data-go="mine" style="background:none;border:0;color:#f5f1e8;font-size:15px;padding:12px 8px;cursor:pointer">我的</button></nav>
+<section class="block" id="mine" data-tab="mine" style="display:none"><h3>我的</h3><div class="card"><p class="note">我的投票與收藏（測試版示意，不儲存資料）</p></div></section>
 <script>
 document.getElementById('tabbar').addEventListener('click',function(e){
  if(e.target.tagName!=='BUTTON')return;
@@ -149,10 +149,12 @@ document.getElementById('tabbar').addEventListener('click',function(e){
  document.querySelectorAll('#tabbar button').forEach(function(b){b.style.color='#f5f1e8';b.style.fontWeight='400'});
  e.target.style.color='#d4af37';e.target.style.fontWeight='700';
  var mine=document.getElementById('mine');
- if(go==='mine'){mine.style.display='block';mine.scrollIntoView({behavior:'smooth'});return;}
- mine.style.display='none';
- var el=document.querySelector('[data-tab="'+go+'"]')||document.getElementById('hero');
- el.scrollIntoView({behavior:'smooth',block:'start'});
+ if(go==='home'){
+   document.querySelectorAll('section').forEach(function(sec){sec.style.display=(sec.id==='mine'?'none':'');});
+ } else {
+   document.querySelectorAll('section[data-tab]').forEach(function(sec){sec.style.display=(sec.dataset.tab===go?'block':'none');});
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
 });
 </script>
 </body>
