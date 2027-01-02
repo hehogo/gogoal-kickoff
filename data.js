@@ -10,18 +10,18 @@ window.SITE_DATA = {
       score:"", status:"未開打", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/watch?v=J9mbrHEpNJo" },
     { id:"mulan-bears-whales", league:"木蘭聯賽補賽", time:"15:30", away:"臺北熊讚", home:"台中藍鯨", venue:"太原足球場",
       note:"藍鯨贏球就暫登榜首（19分；新北航源少賽2場16分）；熊讚贏球8分超車臺中櫻花升第5、二連勝。台中約18°C，現場偏冷記得保暖",
-      score:"", status:"未開打", link:"https://gogoal.com.tw/archives/category/taiwan-football/mulan", live:"https://www.youtube.com/@CTFATV" },
+      score:"", status:"未開打", link:"https://gogoal.com.tw/archives/category/taiwan-football/mulan", live:"https://www.youtube.com/watch?v=s4T1fVCvd3M" },
     { id:"tpbl-dreamers-ctbc", league:"TPBL", time:"17:00", away:"福爾摩沙夢想家", home:"新北中信特攻", venue:"新莊體育館",
       note:"夢想家盧冠良 OUT，陳振傑、李德威 GTD；特攻林韋翰 GTD（賽前核官方登錄，不寫死上場）",
-      score:"", status:"未開打", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/@TPBL" },
+      score:"", status:"未開打", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/watch?v=kJEfi34VR-Y" },
     { id:"plg-braves-ark", league:"P. LEAGUE+", time:"17:00", away:"臺北富邦勇士", home:"洋基工程方舟", venue:"新竹市立體育館",
       note:"勇士 7-0 不敗作客，挑戰開季八連勝；方舟開運季主題週",
       score:"", status:"未開打", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/@pleagueofficial" }
   ],
   preview: [
-    "今日四場：14:30 TPBL 龍頭戰先開打，15:15 木蘭補賽進頭條深卡，17:00 勇士@方舟深卡。",
-    "木蘭主軸：藍鯨贏球就暫登榜首；和局版藍鯨17分獨居第2、熊讚6分仍第6。",
-    "17:00 深卡勇士@方舟（Le 定案，勇士7-0拚八連勝），夢想家@特攻時間軸第一位。"
+    "今日四場、深卡三段輪替：14:30 TPBL 國王@海神龍頭戰先打、15:15 木蘭頭條台中藍鯨 vs 臺北熊讚（15:30 太原足球場開球）、17:00 PLG 勇士@方舟壓軸。",
+    "木蘭補賽台中藍鯨16分贏球19分暫登榜首、和局17分升第2、輸球仍居第3；臺北熊讚5分、和局6分。台中下午多雲約18°C、降雨機率0%，北風偏強。",
+    "17:00 同時開打的夢想家@特攻也在今日時間軸；洛斯柯、蔣淯安皆未列 TPBL 第12週官方傷兵名單，今日是否登錄以賽前公布為準。"
   ],
   rotation: [
     { from:"00:00", to:"15:15", matchId:"tpbl-kings-aquas" },
