@@ -2,15 +2,15 @@
 // 1/2 賽程已核 2026-12-31；木蘭補賽 CTFA 12/22 公告；積分即時站與 12/26 報導交叉，發布前再對 CTFA 官方積分。
 // 官方直播按鈕先指向各聯盟官方頻道，單場連結賽前核對後替換；電視台分場不寫死。
 window.SITE_DATA = {
-  updatedAt: "2027-01-02 賽日版",
+  updatedAt: "2027-01-02 17:41 賽後結算版",
   dateLabel: "1/2（六）多場壓力測試",
   matches: [
     { id:"tpbl-kings-aquas", league:"TPBL", time:"14:30", away:"新北國王", home:"高雄全家海神", venue:"高雄巨蛋",
-      note:"龍頭爭霸：國王 9-3、海神 8-4，只差 1 場，海神贏就追平。海神唐維傑、胡瓏貿 OUT，蘇文儒、余純安 GTD（賽前核官方登錄）",
-      score:"", status:"未開打", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/watch?v=J9mbrHEpNJo" },
+      note:"海神貝西里35分，101:89擊敗國王，兩隊同為9-4並列龍頭。",
+      score:"新北國王 89 : 101 高雄全家海神", status:"終場", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/watch?v=J9mbrHEpNJo" },
     { id:"mulan-bears-whales", league:"木蘭聯賽補賽", time:"15:30", away:"臺北熊讚", home:"台中藍鯨", venue:"太原足球場",
-      note:"藍鯨贏球就暫登榜首（19分；新北航源少賽2場16分）；熊讚贏球8分超車臺中櫻花升第5、二連勝。台中約18°C，現場偏冷記得保暖",
-      score:"", status:"未開打", link:"https://gogoal.com.tw/archives/category/taiwan-football/mulan", live:"https://www.youtube.com/watch?v=s4T1fVCvd3M" },
+      note:"藍鯨8:0大勝熊讚，19分暫登榜首；熊讚5分仍第6。（Le回報先行，待足協官方賽果確認）",
+      score:"臺北熊讚 0 : 8 台中藍鯨", status:"終場", link:"https://gogoal.com.tw/archives/category/taiwan-football/mulan", live:"https://www.youtube.com/watch?v=s4T1fVCvd3M" },
     { id:"tpbl-dreamers-ctbc", league:"TPBL", time:"17:00", away:"福爾摩沙夢想家", home:"新北中信特攻", venue:"新莊體育館",
       note:"夢想家盧冠良 OUT，陳振傑、李德威 GTD；特攻林韋翰 GTD（賽前核官方登錄，不寫死上場）",
       score:"", status:"未開打", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/watch?v=kJEfi34VR-Y" },
@@ -19,9 +19,9 @@ window.SITE_DATA = {
       score:"", status:"未開打", link:"https://gogoal.com.tw/", live:"https://www.youtube.com/@pleagueofficial" }
   ],
   preview: [
-    "今日四場、深卡三段輪替：14:30 TPBL 國王@海神龍頭戰先打、15:15 木蘭頭條台中藍鯨 vs 臺北熊讚（15:30 太原足球場開球）、17:00 PLG 勇士@方舟壓軸。",
-    "木蘭補賽台中藍鯨16分贏球19分暫登榜首、和局17分升第2、輸球仍居第3；臺北熊讚5分、和局6分。台中下午多雲約18°C、降雨機率0%，北風偏強。",
-    "17:00 同時開打的夢想家@特攻也在今日時間軸；洛斯柯、蔣淯安皆未列 TPBL 第12週官方傷兵名單，今日是否登錄以賽前公布為準。"
+    "今日四場：海神101:89退國王並列龍頭、藍鯨8:0熊讚暫登木蘭榜首、17:00夢想家@特攻與勇士@方舟進行中。",
+    "木蘭積分：藍鯨19分暫居第一，高雄18分，新北航源16分少賽2場仍是隱形榜首，熊讚5分第6。",
+    "17:00深卡勇士@方舟（7-0拚八連勝），夢想家@特攻在時間軸；比分依SOP每節更新。"
   ],
   rotation: [
     { from:"00:00", to:"15:15", matchId:"tpbl-kings-aquas" },
@@ -29,9 +29,9 @@ window.SITE_DATA = {
     { from:"17:00", to:"23:59", matchId:"plg-braves-ark" }
   ],
   standings: [
-    { league:"木蘭聯賽積分（12/26 後，發布前再對 CTFA 官方）", rows:[
-      ["1. 高雄 ATTACKERS","18 分・8場"],["2. 新北航源","16 分・6場少賽2場"],["3. 台中藍鯨","16 分・7場"],
-      ["4. 陽信北競","10 分"],["5. 臺中櫻花","7 分・8場"],["6. 臺北熊讚","5 分・7場"],["7. 花蓮女足","4 分"],["8. 女武神","4 分"]] }
+    { league:"木蘭聯賽積分（1/2 賽後，待 CTFA 官方確認）", rows:[
+      ["1. 台中藍鯨","19 分・8場"],["2. 高雄 ATTACKERS","18 分・8場"],["3. 新北航源","16 分・6場少賽2場"],
+      ["4. 陽信北競","10 分"],["5. 臺中櫻花","7 分・8場"],["6. 臺北熊讚","5 分・8場"],["7. 花蓮女足","4 分"],["8. 女武神","4 分"]] }
   ],
   cheerTop: [
     ["琳妲","86,194","https://www.instagram.com/reel/DhVB-W2Bf8o/"],
